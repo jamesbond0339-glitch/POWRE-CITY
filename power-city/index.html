@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POWER CITY - FiveM Server</title>
+    
+    <!-- Google Fonts: Cairo for modern Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            --primary-orange: #ff7b00;
+            --primary-orange-hover: #e56c00;
+            --dark-bg: #0f0f0f;
+            --darker-bg: #050505;
+            --card-bg: #1a1a1a;
+            --text-light: #f0f0f0;
+            --text-gray: #b0b0b0;
+            --accent-red: #ff4d4d;
+            --font-main: 'Cairo', sans-serif;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            /* هذا السطر هو الذي يضمن عمل الوصلات بشكل صحيح دون غطاء القائمة */
+            scroll-padding-top: 100px; 
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Utility Classes --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-orange);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 123, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-orange-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 123, 0, 0.6);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary-orange);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 15px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-orange);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--primary-orange);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            font-size: 1rem; /* Slightly smaller to fit more items */
+            transition: var(--transition);
+            color: #ccc;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            /* Using the Racing Scene Image */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), 
+                        url('https://z-cdn-media.chatglm.cn/files/b5ab0be0-8b4a-47d0-bac0-4234c12f09c1.png?auth_key=1868667043-dc75836175de4b689187976b9fdf44f0-0-3e84fbc45a8222bc3e6d209c64e984de');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            padding-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+        }
+
+        .hero h1 span {
+            color: var(--primary-orange);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #ddd;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+        }
+
+        /* --- Intro / About --- */
+        .intro {
+            padding: 80px 0;
+            background-color: var(--dark-bg);
+            text-align: center;
+        }
+
+        .intro p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+
+        /* --- Definitions Section --- */
+        .definitions {
+            padding: 60px 0;
+            background: var(--darker-bg);
+        }
+
+        .def-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .def-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .def-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-orange);
+        }
+
+        .def-card h3 {
+            color: var(--primary-orange);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .def-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* --- Rules Section Base --- */
+        .rules-section {
+            padding: 80px 0;
+            background-color: var(--dark-bg);
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .rule-item {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .rule-item:hover {
+            border-color: rgba(255, 123, 0, 0.3);
+            transform: translateY(-3px);
+            background: #202020;
+        }
+
+        .rule-number {
+            background: rgba(255, 123, 0, 0.1);
+            color: var(--primary-orange);
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .rule-text {
+            font-size: 0.95rem;
+            color: #dcdcdc;
+        }
+
+        .highlight {
+            color: var(--primary-orange);
+            font-weight: 700;
+        }
+
+        .highlight-red {
+            color: var(--accent-red);
+            font-weight: 700;
+        }
+
+        /* --- Special Style for Safe Zones List --- */
+        .rule-list-item {
+            grid-column: span 2; /* Take up more space */
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .list-content {
+            width: 100%;
+        }
+        
+        .list-content h4 {
+            color: var(--primary-orange);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .locations-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .location-tag {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 12px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #ddd;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* --- CTA Section --- */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(45deg, #111, #1a1a1a);
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            margin-bottom: 30px;
+            color: var(--text-gray);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: black;
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* --- Animations --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            .rule-list-item {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 0.85rem;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            html {
+                scroll-padding-top: 140px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-area">
+                <!-- Circular Logo Image -->
+                <img src="https://z-cdn-media.chatglm.cn/files/9119b0cf-d14e-41a1-8c1d-d3466e64ad41.png?auth_key=1868667043-587b8a4ea12a42cb9605dd550f6334cf-0-31e4c444b8f335c306d10a88c5873ac6" alt="Power City Logo" class="logo-img">
+                <div class="logo-text">POWER <span>CITY</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#general-rules">عامة</a></li>
+                    <li><a href="#criminal-rules">أجرام</a></li>
+                    <li><a href="#shop-rules">مطاعم</a></li>
+                    <li><a href="#safe-zones">آمنة</a></li>
+                    <li><a href="https://discord.gg/pgXxV6tP" target="_blank" class="btn btn-primary" style="padding: 6px 15px; font-size: 0.85rem; color: white;">ديسكورد</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>POWER <span>CITY</span></h1>
+            <p>الساعة قريبة. استعد لأقوى تجربة دور أدوار في المدينة.</p>
+            <a href="https://discord.gg/pgXxV6tP" target="_blank" class="btn btn-primary">انضم للسيرفر الآن</a>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro">
+        <div class="container">
+            <div class="section-title">مرحباً بك في POWER CITY</div>
+            <p>
+                نقدم لك تجربة لعب واقعية تحاكي الحياة اليومية بكل تفاصيلها. سواء كنت ترغب في أن تكون مسعفاً ينقذ الأرواح، محامياً يدافع عن الحق، أو رجل قانون يطبظ النظام، أو حتى مواطناً عادياً يعيش حياته.. العالم مفتوح لك بكل قواعده وقيوده.
+            </p>
+        </div>
+    </section>
+
+    <!-- Definitions Section (Updated with Criminal Definition) -->
+    <section class="definitions">
+        <div class="container">
+            <div class="def-grid">
+                <!-- Definition 1 -->
+                <div class="def-card">
+                    <h3>تعريف الحياة الواقعية (Real Life)</h3>
+                    <p>
+                        يجب عليك تقمص الشخصية داخل الرول بلاي سواء كانت شخصيتك - مسعف، محامي، عسكري، عصابة، مواطن سواء شاب او رجل مسن. العيش في الدور هو جوهر اللعب.
+                    </p>
+                </div>
+                <!-- Definition 2 -->
+                <div class="def-card">
+                    <h3>تعريف تقدير الحياة (Value Life)</h3>
+                    <p>
+                        يجب عليك تقدير موقفك في اي حالة كنت متواجد فيها. الخوف من الموت، والتعامل الجدي مع المواقف الخطرة هو الأساس.
+                    </p>
+                </div>
+                <!-- Definition 3 (NEW) -->
+                <div class="def-card">
+                    <h3>تعريف الأجرام (Crime)</h3>
+                    <p>
+                        يجب عليك قياس وضعك بالحياة الواقعية عند الإجرام او كنت مخطوف، بالقوة او الخوف. يجب أن يكون التصرف منطقياً وواقعياً تماماً كما يحدث في الحياة.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Rules Section -->
+    <section id="general-rules" class="rules-section">
+        <div class="container">
+            <h2 class="section-title">القوانين العامة</h2>
+            
+            <div class="rules-grid">
+                <!-- Rule 1 -->
+                <div class="rule-item">
+                    <div class="rule-number">1</div>
+                    <div class="rule-text">يمنع التواصل الغير شرعي <span class="highlight-red">( Meta Gaming )</span>.</div>
+                </div>
+                
+                <!-- Rule 2 -->
+                <div class="rule-item">
+                    <div class="rule-number">2</div>
+                    <div class="rule-text">ممنوع استخدام المركبة ك سلاح <span class="highlight-red">( VDM )</span>.</div>
+                </div>
+
+                <!-- Rule 3 -->
+                <div class="rule-item">
+                    <div class="rule-number">3</div>
+                    <div class="rule-text">ممنوع القتل العشوائي <span class="highlight-red">( RDM )</span>.</div>
+                </div>
+
+                <!-- Rule 4 -->
+                <div class="rule-item">
+                    <div class="rule-number">4</div>
+                    <div class="rule-text">يجب بناء كاركتر خاص فيك وتقمصه بشكل ممتاز بالاقوال والافعال.</div>
+                </div>
+
+                <!-- Rule 5 -->
+                <div class="rule-item">
+                    <div class="rule-number">5</div>
+                    <div class="rule-text">يمنع اهانة الشخص المسقط بأي حال من الأحوال.</div>
+                </div>
+
+                <!-- Rule 6 -->
+                <div class="rule-item">
+                    <div class="rule-number">6</div>
+                    <div class="rule-text">يمنع تقليد ملابس الشرطه والاسعاف.</div>
+                </div>
+
+                <!-- Rule 7 -->
+                <div class="rule-item">
+                    <div class="rule-number">7</div>
+                    <div class="rule-text">يمنع الخروج عن الرول بلاي داخل السيرفر لأي سبب من الاسباب.</div>
+                </div>
+
+                <!-- Rule 8 -->
+                <div class="rule-item">
+                    <div class="rule-number">8</div>
+                    <div class="rule-text">امر <span class="highlight">/ooc</span> يستخدم للمشاكل الخارجه عن الاربي فقط.</div>
+                </div>
+
+                <!-- Rule 9 -->
+                <div class="rule-item">
+                    <div class="rule-number">9</div>
+                    <div class="rule-text">في حالة المداهمات يسمح لأي طرف من الاطراف نقل المستقطين مره واحده فقط.</div>
+                </div>
+
+                <!-- Rule 10 -->
+                <div class="rule-item">
+                    <div class="rule-number">10</div>
+                    <div class="rule-text">يمنع استخدام القلتشات او الثغرات البرمجيه والهاك وعقوبتها <span class="highlight-red">باند نهائي</span>.</div>
+                </div>
+
+                <!-- Rule 11 -->
+                <div class="rule-item">
+                    <div class="rule-number">11</div>
+                    <div class="rule-text">لا يحق لك تحريك الجثه الا بغرض المساعده.</div>
+                </div>
+
+                <!-- Rule 12 -->
+                <div class="rule-item">
+                    <div class="rule-number">12</div>
+                    <div class="rule-text">يمنع اي اتفاق خارج الرول بلاي.</div>
+                </div>
+
+                <!-- Rule 13 -->
+                <div class="rule-item">
+                    <div class="rule-number">13</div>
+                    <div class="rule-text">يجب تشغيل برنامج التصوير مع الصوت اثناء اللعب (20 دقيقة).</div>
+                </div>
+
+                <!-- Rule 14 -->
+                <div class="rule-item">
+                    <div class="rule-number">14</div>
+                    <div class="rule-text">يمنع التدخل في سيناريو قائم.</div>
+                </div>
+
+                <!-- Rule 15 -->
+                <div class="rule-item">
+                    <div class="rule-number">15</div>
+                    <div class="rule-text">الشخصنه ممنوعه منعا باتا بجميع انواعها.</div>
+                </div>
+
+                <!-- Rule 16 -->
+                <div class="rule-item">
+                    <div class="rule-number">16</div>
+                    <div class="rule-text">يمنع على المسعفين التواجد في مكان طلق نار الا بعد التأكد ان المكان خالي.</div>
+                </div>
+
+                <!-- Rule 17 -->
+                <div class="rule-item">
+                    <div class="rule-number">17</div>
+                    <div class="rule-text">ترابط الشخصيه الاولى مع الثانيه ممنوع.</div>
+                </div>
+
+                <!-- Rule 18 -->
+                <div class="rule-item">
+                    <div class="rule-number">18</div>
+                    <div class="rule-text">ممنوع الكلام المشفر.</div>
+                </div>
+
+                <!-- Rule 19 -->
+                <div class="rule-item">
+                    <div class="rule-number">19</div>
+                    <div class="rule-text">يمنع تعبئة البيانات في حال وجود المسعفين.</div>
+                </div>
+
+                <!-- Rule 20 -->
+                <div class="rule-item">
+                    <div class="rule-number">20</div>
+                    <div class="rule-text">يمنع الخروج من السيرفر اثناء السيناريو.</div>
+                </div>
+
+                <!-- Rule 21 -->
+                <div class="rule-item">
+                    <div class="rule-number">21</div>
+                    <div class="rule-text">يمنع منعاً باتا لبس عدة الغوص خارج البحر.</div>
+                </div>
+
+                <!-- Rule 22 -->
+                <div class="rule-item">
+                    <div class="rule-number">22</div>
+                    <div class="rule-text">في حال تم اعدامك يسمح نقلك الي المستشفي خلال 15 دقيقة فقط، وفي حال تعديت الوقت انت معدم بشكل رسمي.</div>
+                </div>
+
+                <!-- Rule 23 -->
+                <div class="rule-item">
+                    <div class="rule-number">23</div>
+                    <div class="rule-text">يجب إحترام الجميع والتعامل معهم على ما يقتضيه الواقع، ويمنع إهانتهم أو إستفزازهم بطرق غير أخلاقية ويمنع الكلام الجنسي.</div>
+                </div>
+
+                <!-- Rule 24 -->
+                <div class="rule-item">
+                    <div class="rule-number">24</div>
+                    <div class="rule-text">يمنع القفز بالمركبة قفزات انتحاريه.</div>
+                </div>
+
+                <!-- Rule 25 -->
+                <div class="rule-item">
+                    <div class="rule-number">25</div>
+                    <div class="rule-text">في حال تحللت يجب عليك نسيان المتسبب بموتك.</div>
+                </div>
+
+                <!-- Rule 26 -->
+                <div class="rule-item">
+                    <div class="rule-number">26</div>
+                    <div class="rule-text">يجب عليك اخذ جميع المواقف الجدية بشكل جدي مثل: مواجهة عسكري او محامي او مسعف.</div>
+                </div>
+
+                <!-- Rule 27 -->
+                <div class="rule-item">
+                    <div class="rule-number">27</div>
+                    <div class="rule-text">التعرف على الشخص يكون عن طريق الشكل ويمنع التعرف عليه من صوته.</div>
+                </div>
+
+                <!-- Rule 28 -->
+                <div class="rule-item">
+                    <div class="rule-number">28</div>
+                    <div class="rule-text">يجب عليك ان تقدر حياتك والخوف على نفسك في حالة تم تهديدك وليس لديك الاستطاعة على المقاومة (مثال: تكون مسلح وامامك 3 مسلحين). ويمنع مقاومة السلاح الابيض في حال كنت اعزل.</div>
+                </div>
+
+                <!-- Rule 29 -->
+                <div class="rule-item">
+                    <div class="rule-number">29</div>
+                    <div class="rule-text">يمنع استخدام اي ملف يضر بيئة اللعب.</div>
+                </div>
+
+                <!-- Rule 30 -->
+                <div class="rule-item">
+                    <div class="rule-number">30</div>
+                    <div class="rule-text">يمنع خطف او تعرّض المسعفين.</div>
+                </div>
+
+                <!-- Rule 31 -->
+                <div class="rule-item">
+                    <div class="rule-number">31</div>
+                    <div class="rule-text">يمنع سرقة اغراض الشرطة او المسعفين.</div>
+                </div>
+
+                <!-- Rule 32 -->
+                <div class="rule-item">
+                    <div class="rule-number">32</div>
+                    <div class="rule-text">يمنع التربص للموظفين الحكوميين وانتظار الشخص عند مقر الوظيفة او نقاط التوقف.</div>
+                </div>
+
+                <!-- Rule 33 -->
+                <div class="rule-item">
+                    <div class="rule-number">33</div>
+                    <div class="rule-text">يمنع ازعاج موظفين المطاعم والورش والعساكر والمسعفين في اماكن العمل او التلفظ عليهم.</div>
+                </div>
+
+                <!-- Rule 34 -->
+                <div class="rule-item">
+                    <div class="rule-number">34</div>
+                    <div class="rule-text">يمنع الاحتماء والاستفزاز وبيع الممنوعات او الاعلان عنها بالمناطق الآمنة، ويحق استكمال السيناريو في حال الاحتماء بمناطق امنه الا مركز الشرطة.</div>
+                </div>
+
+                <!-- Rule 35 -->
+                <div class="rule-item">
+                    <div class="rule-number">35</div>
+                    <div class="rule-text">يمنع حمل اللاعب اثناء ركوب المركبة وايضا اثناء وجود اطلاق نار (فايت).</div>
+                </div>
+
+                <!-- Rule 36 -->
+                <div class="rule-item">
+                    <div class="rule-number">36</div>
+                    <div class="rule-text">في حال فقدان ثلاث اطارات من المركبة يمنع استكمال قيادتها.</div>
+                </div>
+
+                <!-- Rule 37 -->
+                <div class="rule-item">
+                    <div class="rule-number">37</div>
+                    <div class="rule-text">يمنع التعرف على الاشخاص من خلال اعطاء ايتم او الايدي منعا باتا (الكذب على الشخص باسمك وعند اعطاءه ايتم يتم التعرف على الاسم).</div>
+                </div>
+
+                <!-- Rule 38 -->
+                <div class="rule-item">
+                    <div class="rule-number">38</div>
+                    <div class="rule-text">يجب عليك اخذ جميع المواقف الجدية بشكل جدي مثل: مواجهة عسكري او محامي او مسعف.</div>
+                </div>
+
+                <!-- Rule 39 -->
+                <div class="rule-item">
+                    <div class="rule-number">39</div>
+                    <div class="rule-text">يمنع التعرف علي الاشخاص من جرس الباب.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CRIMINAL RULES SECTION (NEW) -->
+    <section id="criminal-rules" class="criminal-section">
+        <div class="container">
+            <h2 class="section-title">قوانين الأجرام</h2>
+            <p style="text-align: center; margin-bottom: 40px; color: #888;">الالتزام بهذه القوانين إلزامي لضمان تجربة لعب عادلة وممتعة للجميع.</p>
+
+            <div class="rules-grid">
+                <!-- Crim Rule 1 -->
+                <div class="rule-item">
+                    <div class="rule-number">1</div>
+                    <div class="rule-text">يمنع مقاومة السلاح الابيض في حال عدم وجود اي سلاح باليد ، ايضا يمنع مقاومة السلاح الناري بسلاح ابيض.</div>
+                </div>
+                
+                <!-- Crim Rule 2 -->
+                <div class="rule-item">
+                    <div class="rule-number">2</div>
+                    <div class="rule-text">يجب على المواطن المخطوف تقمص شخصية الرهينة والخوف والاستسلام.</div>
+                </div>
+
+                <!-- Crim Rule 3 -->
+                <div class="rule-item">
+                    <div class="rule-number">3</div>
+                    <div class="rule-text">في حال خطف الرهينة يجب على الخاطف التوجة الى مكان التفاوض في اسرع وقت ممكن وعدم اطالة عملية الخطف.</div>
+                </div>
+
+                <!-- Crim Rule 4 -->
+                <div class="rule-item">
+                    <div class="rule-number">4</div>
+                    <div class="rule-text">اذا خطفت مواطن واصبح رهينه ، لديك فقط <span class="highlight">20 دقيقه</span> لبداية تنفيذ السيناريو وفي حال تم تخطي هذي المدة ولم تبدا السيناريو يجب عليك اطلاق سراح الرهينة.</div>
+                </div>
+
+                <!-- Crim Rule 5 -->
+                <div class="rule-item">
+                    <div class="rule-number">5</div>
+                    <div class="rule-text">يمنع وضع اكثر من <span class="highlight">3 اعلام</span> للعصابه في اليوم الواحد.</div>
+                </div>
+
+                <!-- Crim Rule 6 -->
+                <div class="rule-item">
+                    <div class="rule-number">6</div>
+                    <div class="rule-text">يجب ان يكون التهديد بشكل مباشر حيث لا يمكنك التهديد وانت بداخل المركبة.</div>
+                </div>
+
+                <!-- Crim Rule 7 -->
+                <div class="rule-item">
+                    <div class="rule-number">7</div>
+                    <div class="rule-text">يمنع اهانة الرهينه بأي شكل من الأشكال سواء بالاقوال والافعال.</div>
+                </div>
+
+                <!-- Crim Rule 8 -->
+                <div class="rule-item">
+                    <div class="rule-number">8</div>
+                    <div class="rule-text">يمنع منعا باتا كلبشة اي شخص قبل استسلامه لك ورفع يديه.</div>
+                </div>
+
+                <!-- Crim Rule 9 -->
+                <div class="rule-item">
+                    <div class="rule-number">9</div>
+                    <div class="rule-text">يحق للرهينة الهروب من المكان في حال وجود فرصه مثل عدم انتباه الخاطفين او ستغفالهم.</div>
+                </div>
+
+                <!-- Crim Rule 10 -->
+                <div class="rule-item">
+                    <div class="rule-number">10</div>
+                    <div class="rule-text">في حال تم تهديد المواطن وانصاع لاوامرك لا يحق لك قتله تحت اي ظرف كان ، في حال عدم الانصياع ومحاولة المقاومة يحق لك قتله.</div>
+                </div>
+
+                <!-- Crim Rule 11 -->
+                <div class="rule-item">
+                    <div class="rule-number">11</div>
+                    <div class="rule-text">يمنع قتل اي شخص لسبب تافه او لأجل أمر شخصي.</div>
+                </div>
+
+                <!-- Crim Rule 12 -->
+                <div class="rule-item">
+                    <div class="rule-number">12</div>
+                    <div class="rule-text">الحد الاقصى لطلب فدية تحرير رهينة واحده هي <span class="highlight">1500$</span> ويكون التسليم يدا بيد.</div>
+                </div>
+
+                <!-- Crim Rule 13 -->
+                <div class="rule-item">
+                    <div class="rule-number">13</div>
+                    <div class="rule-text">لايحق للمجرمين قتل الرهينة اذا تم التعاون من قبله او من قبل الشرطة.</div>
+                </div>
+
+                <!-- Crim Rule 14 -->
+                <div class="rule-item">
+                    <div class="rule-number">14</div>
+                    <div class="rule-text">يجب عليك قبل بداية اي سرقة التخطيط و وضع هدف للسرقه و تدخل خارجي ان وجد.</div>
+                </div>
+
+                <!-- Crim Rule 15 -->
+                <div class="rule-item">
+                    <div class="rule-number">15</div>
+                    <div class="rule-text">يمنع منعا باتا الإعتداء على مفاوض الشرطة كما يمنع التفاوض على رهينة ليست في موقع الجريمة.</div>
+                </div>
+
+                <!-- Crim Rule 16 -->
+                <div class="rule-item">
+                    <div class="rule-number">16</div>
+                    <div class="rule-text">يمنع الاتفاق مع الرهينه.</div>
+                </div>
+
+                <!-- Crim Rule 17 -->
+                <div class="rule-item">
+                    <div class="rule-number">17</div>
+                    <div class="rule-text">يجب على المجرم الحفاظ على الرهينه وعدم قتله لاسباب شخصيه او بسبب ( تافه ) لابد ان يكون السبب مقنع ويستاهل القتل.</div>
+                </div>
+
+                <!-- Crim Rule 18 -->
+                <div class="rule-item">
+                    <div class="rule-number">18</div>
+                    <div class="rule-text">يمنع استدراج الشرطي أو الميكانيكي أو التاكسي مثال : ارسال طلب لهم ثم خطفهم.</div>
+                </div>
+
+                <!-- Crim Rule 19 -->
+                <div class="rule-item">
+                    <div class="rule-number">19</div>
+                    <div class="rule-text">حد افراد العصابة داخل السيرفر <span class="highlight">15 عضو</span> فقط.</div>
+                </div>
+
+                <!-- Crim Rule 20 -->
+                <div class="rule-item">
+                    <div class="rule-number">20</div>
+                    <div class="rule-text">يمنع تحالف العصابات ضد الشرطة او ضد عصابة اخرى.</div>
+                </div>
+
+                <!-- Crim Rule 21 -->
+                <div class="rule-item">
+                    <div class="rule-number">21</div>
+                    <div class="rule-text">يمنع الاعتداء على مفاوض الشرطة في السيناريو ويمنع الاعتداء على مفاوض المجرمين.</div>
+                </div>
+
+                <!-- Crim Rule 22 -->
+                <div class="rule-item">
+                    <div class="rule-number">22</div>
+                    <div class="rule-text">في حال تم استيقافك مروريا يمنع طلق النار.</div>
+                </div>
+
+                <!-- Crim Rule 23 -->
+                <div class="rule-item">
+                    <div class="rule-number">23</div>
+                    <div class="rule-text">يمنع تقليد ملابس العصابات.</div>
+                </div>
+
+                <!-- Crim Rule 24 -->
+                <div class="rule-item">
+                    <div class="rule-number">24</div>
+                    <div class="rule-text">يمنع الخطف والتهديد في حال وجود مواطن او 2 من المدنيين او اكثر.</div>
+                </div>
+
+                <!-- Crim Rule 25 -->
+                <div class="rule-item">
+                    <div class="rule-number">25</div>
+                    <div class="rule-text">يمنع اهانة المخطوف ويجب التعامل معه بما يحدث ولايتم الضغط عليه او اهانته او استفزازه ويترتب على ذلك الباند.</div>
+                </div>
+
+                <!-- Crim Rule 26 -->
+                <div class="rule-item">
+                    <div class="rule-number">26</div>
+                    <div class="rule-text">لايسمح بإطلاق النار العشوائي او بغرض جذب العساكر.</div>
+                </div>
+
+                <!-- Crim Rule 27 -->
+                <div class="rule-item">
+                    <div class="rule-number">27</div>
+                    <div class="rule-text">يمنع الإجرام كالخطف والسرقات بمركبات المخصصة للوظائف كالتكسي والسطحات وغيرها.</div>
+                </div>
+
+                <!-- Crim Rule 28 -->
+                <div class="rule-item">
+                    <div class="rule-number">28</div>
+                    <div class="rule-text">يجب عليك ارتداء القناع فالسرقات تجنب إدراجك في قائمه المطلوبين.</div>
+                </div>
+
+                <!-- Crim Rule 29 -->
+                <div class="rule-item">
+                    <div class="rule-number">29</div>
+                    <div class="rule-text">يمنع في حالة الاستيقاف المروري خطف العسكري.</div>
+                </div>
+
+                <!-- Crim Rule 30 -->
+                <div class="rule-item">
+                    <div class="rule-number">30</div>
+                    <div class="rule-text">يمنع استعمال الهوم وقت الفايت.</div>
+                </div>
+
+                <!-- Crim Rule 31 -->
+                <div class="rule-item">
+                    <div class="rule-number">31</div>
+                    <div class="rule-text">يمنع افتعال فايت دون سبب وعقوبتها <span class="highlight-red">الباند النهائي</span>.</div>
+                </div>
+
+                <!-- Crim Rule 32 -->
+                <div class="rule-item">
+                    <div class="rule-number">32</div>
+                    <div class="rule-text">يمنع عليك كل لاعب فالسيرفر المحاولة في تسبب اي عداوه بهدف الشخصنه او التلويت و القتل و استخدام الاسلحة راح يتم تبنيدك مباشره. العداوه تأتي بعد عدة خلافات داخل الار بي اقلها 3 مواقف مع تصوير. ايضا المناطق الآمنه اي منطقه فيها اثنين من المدنين والمواطنين على الاقل تعتبر منطقة امنه.</div>
+                </div>
+
+                <!-- Crim Rule 33 -->
+                <div class="rule-item">
+                    <div class="rule-number">33</div>
+                    <div class="rule-text">لا تعتبر الرهينه مخطوفه الا في حال تم تقيدها ويحق له الهروب في حال عدم انتباه الخاطفين.</div>
+                </div>
+
+                <!-- Crim Rule 34 -->
+                <div class="rule-item">
+                    <div class="rule-number">34</div>
+                    <div class="rule-text">يمنع الاحتماء والاستفزاز وبيع الممنوعات في المناطق الامنه (كمثال شخص هددك يمنع عليك التوجه لاي منطقة امنه بأستثناء مركز الشرطة).</div>
+                </div>
+
+                <!-- Crim Rule 35 -->
+                <div class="rule-item">
+                    <div class="rule-number">35</div>
+                    <div class="rule-text">يمنع السرقة قبل الاعصار بـ <span class="highlight">٢٠ دقيقة</span>.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOPS & WORKSHOPS RULES SECTION (NEW) -->
+    <section id="shop-rules" class="rules-section">
+        <div class="container">
+            <h2 class="section-title">قوانين المطاعم و الورش</h2>
+
+            <div class="rules-grid">
+                <!-- Shop Rule 1 -->
+                <div class="rule-item">
+                    <div class="rule-number">1</div>
+                    <div class="rule-text">احترام الموظفين اثناء عملهم.</div>
+                </div>
+                <!-- Shop Rule 2 -->
+                <div class="rule-item">
+                    <div class="rule-number">2</div>
+                    <div class="rule-text">يُمنع خطف او سرقة موظفين المطاعم و الورش <span class="highlight">( داخل منطقة العمل فقط )</span>.</div>
+                </div>
+                <!-- Shop Rule 3 -->
+                <div class="rule-item">
+                    <div class="rule-number">3</div>
+                    <div class="rule-text">البيع فقط داخل المطاعم فقط.</div>
+                </div>
+                <!-- Shop Rule 4 -->
+                <div class="rule-item">
+                    <div class="rule-number">4</div>
+                    <div class="rule-text">يُمنع لبس ملابس الموظفين والاجرام.</div>
+                </div>
+                <!-- Shop Rule 5 -->
+                <div class="rule-item">
+                    <div class="rule-number">5</div>
+                    <div class="rule-text">يُمنع استغفال الموظف وتفير الملابس والرجوع للمطعم في خلال مدة قصيرة.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SAFE ZONES RULES SECTION (NEW) -->
+    <section id="safe-zones" class="rules-section">
+        <div class="container">
+            <h2 class="section-title">قوانين المناطق الآمنة</h2>
+
+            <div class="rules-grid">
+                <!-- List Card 1 -->
+                <div class="rule-item rule-list-item">
+                    <div class="rule-number">!</div>
+                    <div class="list-content">
+                        <h4>قائمة المناطق الآمنة:</h4>
+                        <div class="locations-grid">
+                            <span class="location-tag">مراكز الشرطة</span>
+                            <span class="location-tag">المستشفيات</span>
+                            <span class="location-tag">الشقق العامة</span>
+                            <span class="location-tag">المطاعم و الكافيهات</span>
+                            <span class="location-tag">ورشات تصليح المركبات</span>
+                            <span class="location-tag">مركز الوظائف</span>
+                            <span class="location-tag">العقار</span>
+                            <span class="location-tag">السجن</span>
+                            <span class="location-tag">المحكمة</span>
+                            <span class="location-tag">حجز المركبات</span>
+                            <span class="location-tag">معارض السيارات</span>
+                            <span class="location-tag">كازينو</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- List Card 2 -->
+                <div class="rule-item">
+                    <div class="rule-number">*</div>
+                    <div class="rule-text">جميع المناطق المذكورة مواقفها تعتبر امنة أيضاً. يمنع الاعتداء أو الخطف أو السرقة داخل هذه المناطق.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Discord CTA -->
+    <section id="discord" class="cta-section">
+        <div class="container cta-content">
+            <h2>جاهز للانضمام؟</h2>
+            <p>تواصل مع المجتمع وتابع تحديثات السيرفر عبر ديسكورد POWER CITY</p>
+            <a href="https://discord.gg/pgXxV6tP" target="_blank" class="btn btn-primary">اضغط للانضمام للديسكورد</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 POWER CITY Roleplay. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
